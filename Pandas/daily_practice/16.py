@@ -16,3 +16,5 @@ items = pd.DataFrame({
 result = items.groupby('sku', as_index=False).agg(low = ('price','min'), high = ('price','max'))
 result = result[result['high']!=result['low']]
 print(result)
+
+items['new'] = items.groupby('sku')['price'].cumsum()
